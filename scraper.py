@@ -28,7 +28,7 @@ def run():
             
             print("Čekám na přihlašovací pole...")
             email_pole = page.locator('.tm-input__input').first
-            email_pole.wait_for(state="visible", timeout=15000)
+            email_pole.wait_for(state="visible", timeout=20000)
             
             email_pole.fill(KAKTUS_USER, force=True)
             heslo_pole = page.locator('input[type="password"]')
@@ -36,7 +36,7 @@ def run():
             heslo_pole.press("Enter")
             
             print("Čekám na načtení samoobsluhy...")
-            page.wait_for_selector('span.price.text-primary', timeout=15000)
+            page.wait_for_selector('span.price.text-primary', timeout=30000)
             
             # --- EXTRAKCE DAT (podpora pro GB i MB) ---
             data_text = page.locator('.flex-equal').first.inner_text()
